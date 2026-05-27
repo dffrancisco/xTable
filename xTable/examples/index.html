@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xTable - Exemplo de Relatorio</title>
+    <script src="../xTable/xTable.js"></script>
+    <link rel="stylesheet" href="../xTable/xTable.css">
+    <style>
+        body {
+            /* color: #f8f8f8; */
+            font: 12px/1.4 "Lucida Sans Unicode", "Trebuchet MS", Arial, Helvetica, sans-serif;
+            background: #def3fd;
+            margin: 0;
+            padding: 16px;
+        }
+
+        /* .toolbar {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .toolbar input {
+            width: 240px;
+            padding: 6px 8px;
+        }
+
+        .panel {
+            margin-bottom: 18px;
+        }
+
+        .panel h3 {
+            margin: 6px 0;
+        }
+
+        .container {
+            height: 320px;
+        } */
+    </style>
+</head>
+
+<body>
+    <h2>xTable - Exibicao de Relatorios</h2>
+
+    <div class="panel">
+        <h3>Relatorio de Produtos (com dados)</h3>
+        <div class="toolbar">
+            <input id="filtro" type="text" placeholder="Filtrar por titulo ou categoria">
+            <button id="btnFiltrar">Filtrar</button>
+            <button id="btnLimpar">Limpar</button>
+
+            <button id="btnExportCSV">Exportar CSV</button>
+            <button id="btnExportXLS">Exportar XLS</button>
+
+        </div>
+        <div class="container">
+            <div id="x_table"></div>
+            <button id="btnCarregarMais">Carregar Mais</button>
+            <button id="btnPrint">Imprimir</button>
+        </div>
+    </div>
+
+
+    <script>
+
+
+        const x_table = new xTable.create({
+            el: "#x_table",
+            theme: "xt-whiteV2",
+            // count: true,
+            heightLine: 36,
+            // export: false,
+            columns: {
+                'thumbnail': { dataField: 'thumbnail', compare: 'thumbnail', width: '10%', center: true, html: true },
+                'Title': { dataField: 'title' },
+                'Price': { dataField: 'price', width: '10%', right: true },
+            },
+            compare: {
+                thumbnail: (r) => {
+                    return `<img height="50px" src="${r.thumbnail}" >`
+                }
+            },
+            // printHeadHtml: true,
+            query: {
+                execute: (r) => {
+                    let data = []
+                    let limit = 30
+                    fetch(`https://dummyjson.com/products?limit=${limit}&skip=${r.offset}`)
+                        .then(response => { return response.json() })
+                        .then(r => {
+                            Object.entries(r.products).forEach(el => {
+                                let ln = {}
+                                ln.title = el[1].title
+                                ln.thumbnail = el[1].thumbnail
+                                ln.price = el[1].price
+                                data.push(ln)
+                            })
+                            x_table.querySourceAdd(data)
+                        })
+                }
+            }
+        })
+
+
+        // xTable.setNotFound("Sem dados para o relatorio")
+        xTable.setPrintHead("<h3>Relatorio de Produtos de Teste</h3>")
+
+        // x_table.source(sourceProdutos)
+
+        x_table.load();
+        x_table.queryOpen({})
+
+        document.getElementById("btnCarregarMais").addEventListener("click", () => {
+            x_table.queryMore()
+        })
+
+        document.getElementById("btnFiltrar").addEventListener("click", () => {
+            const filtro = document.getElementById("filtro").value
+            x_table.filter(filtro)
+        })
+
+        document.getElementById("btnLimpar").addEventListener("click", () => {
+            document.getElementById("filtro").value = ""
+            x_table.filter("")
+        })
+
+        document.getElementById("btnPrint").addEventListener("click", () => {
+            x_table.print()
+        })
+
+        document.getElementById("btnExportCSV").addEventListener("click", () => {
+            x_table.exportCSV()
+        })
+
+        document.getElementById("btnExportXLS").addEventListener("click", () => {
+            x_table.exportXLS()
+        })
+    </script>
+</body>
+
+</html>

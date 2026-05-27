@@ -1,0 +1,100 @@
+/* Estilos embutidos no bundle (print). Mantenha sincronizado com index.css */
+
+.xTable-main {
+  width: 100%;
+  position: relative;
+}
+
+.xTable-main .xTable-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.xTable-main .xTable-title .xTable-col {
+  overflow: hidden;
+  white-space: nowrap;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.xTable-main .xTable-title .xTable-col span {
+  width: 100%;
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.xTable-main .xTable-content {
+  height: auto;
+  user-select: none;
+}
+
+.xTable-main .xTable-content .xTable-row {
+  display: table-row;
+}
+
+.xTable-main .xTable-content .xTable-col {
+  min-height: 1px;
+  overflow: hidden;
+  display: table-cell;
+  white-space: nowrap;
+  box-sizing: border-box;
+  vertical-align: middle;
+}
+
+.xt-print .xTable-export-toolbar,
+.xt-print .xTable-load,
+.xt-print .xTable-load-search,
+.xt-print .xTable-disable,
+.xt-print .xTable-title .xTable-col label,
+.xt-print .xTable-title .xTable-col div.siz {
+  display: none !important;
+}
+
+.xTable-main.xt-print {
+  color: black;
+}
+
+.xt-print .xTable-title {
+  color: #131313;
+  border-bottom: 1px solid #8e8e97;
+  border-top: 1px solid #8e8e97;
+  background-color: rgb(212, 212, 212);
+  width: 842px !important;
+  font-size: 10px;
+  color: #8e8e97;
+}
+
+.xt-print .xTable-title .xTable-col {
+  border-right: 1px solid #8e8e97;
+  padding: 4px;
+  text-align: center;
+}
+
+.xt-print .xTable-content {
+  overflow: unset;
+  width: 842px !important;
+}
+
+.xt-print .xTable-content .xTable-col {
+  border-right: 1px solid #8e8e97;
+  padding: 4px;
+  font-size: 12px;
+}
+
+.xt-print .xTable-col:first-child {
+  border-left: 1px solid #8e8e97;
+}
+
+.xt-print .xTable-content .xTable-row {
+  border-bottom: 1px solid #8e8e97;
+  background-color: #ffffff;
+  /* height: 22px; */
+  font-weight: 600;
+  page-break-inside: avoid;
+}
+
+.xt-print .xTable-content .xTable-row:nth-child(odd) {
+  background-color: rgb(231, 231, 231);
+}
