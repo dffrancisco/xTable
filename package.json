@@ -1,6 +1,6 @@
 {
   "name": "xtable",
-  "version": "2.3.14",
+  "version": "2.3.15",
   "description": "Tabela para relatorios em JavaScript puro, sem dependencias de runtime.",
   "main": "xTable/xTable.js",
   "types": "xTable/index.d.ts",
