@@ -6,6 +6,7 @@ export interface ixTableCreate {
     data: () => any[];
     getColumns: () => object;
     clear: (callback?: Function) => void;
+    destroy: (callback?: Function) => void;
     load: (field?: string, callback?: Function) => void;
     closeLoad: (callback?: Function) => void;
     insertLine: (object: Object, order?: 'BOTTOM' | 'TOP', call?: Function) => void;

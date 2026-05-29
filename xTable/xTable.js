@@ -20599,6 +20599,7 @@ var xTable = (() => {
         filterControl: false,
         filterTimer: null,
         sourceBase: [],
+        destroyed: false,
         constructor() {
           this.element = this.arg.el.tagName == "DIV" ? this.arg.el : document.querySelector(this.arg.el);
           this.idElment = this.element.id;
@@ -21013,6 +21014,57 @@ var xTable = (() => {
         //     }
         // },
         clear(call) {
+          this.filterControl = false;
+          this.arg.source = [];
+          this.sourceBase = [];
+          this.sourceSelect = false;
+          this.tabindex = 0;
+          this.page = 1;
+          this.queryComplete = false;
+          this.queryLoading = false;
+          this.controlScroll = true;
+          this.paramQuery = false;
+          while (this.gridBody.firstChild)
+            this.gridBody.removeChild(this.gridBody.firstChild);
+          const nav = this.gridContent.querySelector("nav");
+          if (nav) nav.remove();
+          this.gridContent.scrollTop = 0;
+          this.loadMore(false);
+          this.closeLoad();
+          call && call();
+        },
+        destroy(call) {
+          if (this.destroyed) {
+            call && call();
+            return;
+          }
+          clearTimeout(this.filterTimer);
+          this.filterTimer = null;
+          if (this.gridContent)
+            this.gridContent.removeEventListener("scroll", this.eventListenerScroll);
+          if (this.element)
+            this.element.removeEventListener("scroll", this.eventListenerScroll);
+          this.loadMore(false);
+          this.closeLoad();
+          this.arg.source = [];
+          this.sourceBase = [];
+          this.sourceSelect = false;
+          this.queryComplete = true;
+          this.queryLoading = false;
+          this.paramQuery = false;
+          if (this.element) {
+            const theme = this.arg.theme ? this.arg.theme : defaultTheme;
+            this.element.classList.remove("xTable-main", theme);
+            this.element.innerHTML = "";
+            this.element.style.height = "";
+            this.element.style.width = "";
+            this.element.style.overflow = "";
+          }
+          this.destroyed = true;
+          this.gridTitle = null;
+          this.gridContent = null;
+          this.gridBody = null;
+          this.element = null;
           call && call();
         },
         loadMore(open = true) {
@@ -21084,6 +21136,8 @@ var xTable = (() => {
         querySourceAdd(source) {
           let empty = !source || (Array.isArray(source) ? source.length === 0 : Object.keys(source).length === 0);
           if (empty) {
+            if (this.tabindex == 0)
+              this.source([]);
             this.controlScroll = false;
             this.queryComplete = true;
             this.queryLoading = false;
@@ -21392,6 +21446,7 @@ var xTable = (() => {
       this.data = () => ax.arg.source;
       this.getColumns = () => Object.keys(ax.arg.columns).length > 0 ? ax.arg.columns : ax.columnsAutoCreate;
       this.clear = (call) => ax.clear(call);
+      this.destroy = (call) => ax.destroy(call);
       this.load = (text, call) => ax.load(text, call);
       this.closeLoad = (call) => ax.closeLoad(call);
       this.insertLine = (param2, order, call) => ax.insertLine(param2, order, call);

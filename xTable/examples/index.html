@@ -53,6 +53,7 @@
 
             <button id="btnExportCSV">Exportar CSV</button>
             <button id="btnExportXLS">Exportar XLS</button>
+            <button id="btnLimparTodos">Limpar Todos</button>
 
         </div>
         <div class="container">
@@ -136,6 +137,10 @@
 
         document.getElementById("btnExportXLS").addEventListener("click", () => {
             x_table.exportXLS()
+        })
+
+        document.getElementById("btnLimparTodos").addEventListener("click", () => {
+            x_table.clear()
         })
     </script>
 </body>
